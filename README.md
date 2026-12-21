@@ -9,7 +9,7 @@
 - [Deutsch: Vier Angebote vergleichen — Umfang, Preis, kostenlose Demo und Kaufbedingungen](https://charlysmoky2010-hub.github.io/athena-offline-decision-toolkit/entscheidungshilfe-de.html)
 - [English: Compare four options — contents, price, free demo and buying terms](https://charlysmoky2010-hub.github.io/athena-offline-decision-toolkit/decision-matrix.html)
 
-The Stripe checkout is **live**, but a completed buyer-specific delivery test is not proven. The current post-payment download URL is shareable and is not a per-buyer access entitlement. We do not invent customers, urgency, guaranteed outcomes or revenue. Consumer terms and withdrawal information are linked on the product pages.
+The Stripe checkout is **currently disabled** (verified 2026-12-21). Do not attempt payment until checkout and delivery are verified. A completed buyer-specific delivery test is not proven. The current post-payment download URL is shareable and is not a per-buyer access entitlement. We do not invent customers, urgency, guaranteed outcomes or revenue. Consumer terms and withdrawal information are linked on the product pages.
 
 ---
 
@@ -33,7 +33,7 @@ The Stripe checkout is **live**, but a completed buyer-specific delivery test is
 
 ATHENA is a privacy-first research companion. The free demo compares **two options**, locally in your browser, using user-defined evidence scores. No signup, tracking, subscription, API keys, or external data upload.
 
-**Complete offline toolkit: €9.90 one-time:** [View the product details, consumer terms and Stripe checkout](https://hypnotic-aura-878t7t3.shipstatic.com/)
+**Complete offline toolkit: €9.90 one-time (sales temporarily paused):** [View the product details and consumer terms](https://hypnotic-aura-878t7t3.shipstatic.com/)
 
 The complete downloadable ZIP includes a **four-option** comparison workbook, local **JSON and CSV exports**, a reusable research playbook, and Turkish, German and English instructions. The workbook interface itself is currently English.
 
