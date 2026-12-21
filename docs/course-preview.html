@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATHENA · Course comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:24px 5%;font:16px/1.5 system-ui;background:#f6f5ee;color:#123e39}nav,section{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#075e51;text-underline-offset:4px}h1{font:normal clamp(34px,6vw,54px)/1.1 Georgia;margin:38px 0 16px}article{background:white;border:1px solid #d5ded6;padding:20px;border-radius:16px;margin:22px 0}input{width:100%;accent-color:#07675b;margin:18px 0}progress{width:100%;height:12px;accent-color:#07675b}small{display:block;color:#506460;margin-bottom:12px}button,.cta{background:#12483e;color:white;font:inherit;border:0;border-radius:8px;cursor:pointer;display:inline-block;padding:10px 15px;text-decoration:none}button{background:#def1e7;color:#12483e}footer{margin-top:30px;border-top:1px solid #bdccc2;padding-top:18px}
+</style>
+<nav><strong>ATHENA ΦOS</strong><span><a href="?lang=en">EN</a> · <a href="?lang=de">DE</a> · <a href="?lang=tr">TR</a></span></nav>
+<h1></h1><p id="intro"></p>
+<article><label for="cost"></label> <b id="pct"></b>
+<input type="range" min="0" max="90" value="25" step="5" id="cost">
+<small id="weights"></small><div id="rows" aria-live="polite"></div><button id="reset">25%</button></article>
+<a id="back"></a><footer><b>ATHENA Offline · €9.90</b><p id="status"></p><a class="cta" href="mailto:cerberrus144-os@agentmail.to?subject=ATHENA%20Offline%20Toolkit"></a><p>cerberrus144-os@agentmail.to</p></footer>
+<script>
+const copy={
+en:['Which course fits best?','Try four fictional courses. Raise the importance of affordability and watch the ranking change. Each rating is out of five.','Affordability','Fit','Evidence',['Evening class','Self-study','Weekend course','Intensive course'],'Reset','Compare two options of your own','Sales paused. You can ask about availability by email. No order or payment.','Open email draft'],
+de:['Welcher Kurs passt am besten?','Vier fiktive Kurse im Vergleich. Gewichte die Kosten stärker und beobachte die Rangfolge. Je Kriterium sind fünf Punkte möglich.','Bezahlbarkeit','Passung','Belege',['Abendkurs','Selbststudium','Wochenendkurs','Intensivkurs'],'Zurücksetzen','Zwei eigene Optionen vergleichen','Verkauf pausiert. Eine Anfrage per E-Mail ist unverbindlich und löst keine Zahlung aus.','E-Mail vorbereiten'],
+tr:['Hangi kurs daha uygun?','Dört örnek kursu karşılaştır. Bütçenin ağırlığını artırınca sıralamanın nasıl değiştiğini gör. Her ölçüt beş üzerinden puanlanır.','Bütçeye uygunluk','İhtiyaca uygunluk','Kanıt',['Akşam kursu','Kendi kendine öğrenme','Hafta sonu kursu','Yoğun kurs'],'Sıfırla','Kendi iki seçeneğini karşılaştır','Satış duraklatıldı. E-postayla bilgi isteyebilirsin. Sipariş veya ödeme oluşmaz.','E-posta taslağını aç']};
+const q=s=>document.querySelector(s), requested=new URLSearchParams(location.search).get('lang');
+const lang=['en','de','tr'].includes(requested)?requested:'en', t=copy[lang];
+document.documentElement.lang=lang; document.title='ATHENA · '+t[0];
+['h1','#intro','label','','','','#reset','#back','#status','.cta'].forEach((s,i)=>{if(s)q(s).textContent=t[i]});
+q('#back').href='./index.html?lang='+lang+'#demo';
+function draw(){
+ const cost=Number(q('#cost').value), fit=(100-cost)*8/15, evidence=100-cost-fit;
+ q('#pct').textContent=cost+'%';
+ q('#weights').textContent=t[3]+' '+fit.toFixed(1)+'% · '+t[4]+' '+evidence.toFixed(1)+'% · '+t[2]+' '+cost+'%';
+ const rows=q('#rows');rows.replaceChildren();
+ [[5,4,3],[3,3,5],[4,4,4],[4,5,1]].map(([a,b,c],i)=>({i,a,b,c,score:(a*fit+b*evidence+c*cost)/5})).sort((x,y)=>y.score-x.score).forEach(({i,a,b,c,score})=>{
+ const row=document.createElement('section'),name=document.createElement('b'),bar=document.createElement('progress'),detail=document.createElement('small');
+ name.textContent=t[5][i];row.append(name,score.toFixed(1)+' / 100');bar.max=100;bar.value=score;bar.setAttribute('aria-label',name.textContent);
+ detail.textContent=t[3]+' '+a+' · '+t[4]+' '+b+' · '+t[2]+' '+c;rows.append(row,bar,detail);
+ });
+}
+q('#cost').oninput=draw;q('#reset').onclick=()=>{q('#cost').value=25;draw()};draw();
+</script></html>
